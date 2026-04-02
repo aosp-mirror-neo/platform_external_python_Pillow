@@ -1,0 +1,15 @@
+name: "pillow"
+description: "The friendly PIL fork (Python Imaging Library)"
+third_party {
+  identifier {
+    type: 'GIT'
+    value: "https://github.com/python-pillow/Pillow"
+  }
+  version: "12.1.1"
+  license_type: NOTICE
+  last_upgrade_date {
+    year: 2026
+    month: 3
+    day: 20
+  }
+}
