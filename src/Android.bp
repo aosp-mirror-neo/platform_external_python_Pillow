@@ -1,0 +1,10 @@
+python_library_host {
+    name: "pillow",
+    visibility: ["//visibility:public"],
+    srcs: [
+        "PIL/**/*.py",
+    ],
+    libs: [
+        "pillow_imaging",
+    ],
+}

@@ -1,0 +1,51 @@
+package {
+    default_applicable_licenses: ["external_python_pillow_license"],
+}
+
+license {
+    name: "external_python_pillow_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-MIT",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_library_host_shared {
+    name: "pillow_imaging",
+    stem: "_imaging",
+    srcs: [
+        "src/_imaging.c",
+        "src/decode.c",
+        "src/encode.c",
+        "src/map.c",
+        "src/display.c",
+        "src/outline.c",
+        "src/path.c",
+        "src/libImaging/*.c",
+    ],
+    local_include_dirs: [
+        "src/libImaging",
+        "src",
+    ],
+    header_libs: [
+        "py3-headers",
+    ],
+    static_libs: [
+        "libz",
+        "libjpeg",
+        "libpng",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+        "-Wno-sign-compare",
+        "-DPILLOW_VERSION=\"12.2.0.dev0\"",
+        "-Wno-ignored-qualifiers",
+        "-Wno-macro-redefined",
+    ],
+    allow_undefined_symbols: true,
+
+    stl: "libc++_static",
+}
