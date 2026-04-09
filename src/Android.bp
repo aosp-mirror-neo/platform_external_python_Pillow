@@ -1,10 +1,20 @@
+cc_genrule {
+    name: "pillow_imaging_so",
+    srcs: [":pillow_imaging"],
+    out: ["PIL/_imaging.so"],
+    host_supported: true,
+    device_supported: false,
+    compile_multilib: "64",
+    cmd: "mkdir -p $$(dirname $(out)) && cp $(in) $(out)",
+}
+
 python_library_host {
     name: "pillow",
     visibility: ["//visibility:public"],
     srcs: [
         "PIL/**/*.py",
     ],
-    libs: [
-        "pillow_imaging",
+    data: [
+        ":pillow_imaging_so",
     ],
 }
