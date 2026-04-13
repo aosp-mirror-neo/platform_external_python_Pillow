@@ -16,6 +16,7 @@ license {
 cc_library_host_shared {
     name: "pillow_imaging",
     stem: "_imaging",
+    compile_multilib: "64",
     srcs: [
         "src/_imaging.c",
         "src/decode.c",
