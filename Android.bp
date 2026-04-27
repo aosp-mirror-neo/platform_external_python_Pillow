@@ -42,9 +42,11 @@ cc_library_host_shared {
     cflags: [
         "-Wno-unused-parameter",
         "-Wno-sign-compare",
-        "-DPILLOW_VERSION=\"12.2.0.dev0\"",
+        "-DPILLOW_VERSION=\"12.1.1\"",
         "-Wno-ignored-qualifiers",
         "-Wno-macro-redefined",
+        "-DHAVE_LIBZ",
+        "-DHAVE_LIBJPEG",
     ],
     allow_undefined_symbols: true,
 
